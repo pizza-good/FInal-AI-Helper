@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PromptPilot v2</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =========================
+BACKGROUND
+========================= -->
+
+<div class="grid-background"></div>
+<div class="noise"></div>
+
+<!-- =========================
+LOADER
+========================= -->
+
+<div id="loader">
+
+    <h1>PROMPTPILOT</h1>
+
+    <p>INITIALIZING SYSTEM...</p>
+
+</div>
+
+<!-- =========================
+HEADER
+========================= -->
+
+<header>
+
+    <div class="logo">
+
+        PromptPilot
+
+    </div>
+
+    <div class="header-right">
+
+        <button class="header-btn"
+                onclick="showPage('homePage')">
+
+            HOME
+
+        </button>
+
+    </div>
+
+</header>
+
+<!-- =========================
+HOME PAGE
+========================= -->
+
+<section
+id="homePage"
+class="page active-page">
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <span class="tag">
+
+                AI Prompt Optimization System
+
+            </span>
+
+            <h1>
+
+                좋은 질문이
+                <br>
+                좋은 답변을 만든다
+
+            </h1>
+
+            <p>
+
+                실험 데이터를 기반으로
+                가장 효과적인 프롬프트를 생성하고
+                분석할 수 있는 플랫폼
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="home-grid">
+
+        <div class="home-card"
+             onclick="showPage('generatorPage')">
+
+            <div class="card-number">
+
+                MODULE 01
+
+            </div>
+
+            <h2>
+
+                Prompt Generator
+
+            </h2>
+
+            <p>
+
+                데이터 기반
+                프롬프트 자동 생성
+
+            </p>
+
+        </div>
+
+        <div class="home-card"
+             onclick="showPage('analyzerPage')">
+
+            <div class="card-number">
+
+                MODULE 02
+
+            </div>
+
+            <h2>
+
+                Prompt Analyzer
+
+            </h2>
+
+            <p>
+
+                프롬프트 품질 진단 및 개선
+
+            </p>
+
+        </div>
+
+        <div class="home-card"
+             onclick="showPage('guidePage')">
+
+            <div class="card-number">
+
+                MODULE 03
+
+            </div>
+
+            <h2>
+
+                Prompt Guide
+
+            </h2>
+
+            <p>
+
+                실험 데이터 기반 작성 가이드
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+GENERATOR PAGE
+========================= -->
+
+<section
+id="generatorPage"
+class="page">
+
+    <div class="page-header">
+
+        <button
+        class="back-btn"
+        onclick="showPage('homePage')">
+
+            ← HOME
+
+        </button>
+
+        <h1>
+
+            Prompt Generator
+
+        </h1>
+
+    </div>
+
+    <!-- STEP 1 -->
+
+    <div class="generator-card">
+
+        <h3>
+
+            STEP 01
+
+        </h3>
+
+        <p>
+
+            현재 어떤 활동을 하고 있나요?
+
+        </p>
+
+        <div class="activity-grid">
+
+            <button
+            class="activity-btn"
+            data-activity="수행평가">
+
+                수행평가
+
+            </button>
+
+            <button
+            class="activity-btn"
+            data-activity="발표">
+
+                발표
+
+            </button>
+
+            <button
+            class="activity-btn"
+            data-activity="탐구">
+
+                탐구
+
+            </button>
+
+            <button
+            class="activity-btn"
+            data-activity="시험공부">
+
+                시험공부
+
+            </button>
+
+            <button
+            class="activity-btn"
+            data-activity="독서">
+
+                독서
+
+            </button>
+
+            <button
+            class="activity-btn"
+            data-activity="기타">
+
+                기타
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- STEP 2 -->
+
+    <div class="generator-card">
+
+        <h3>
+
+            STEP 02
+
+        </h3>
+
+        <p>
+
+            중요하게 생각하는 요소를 선택하세요
+
+        </p>
+
+        <div class="option-grid">
+
+            <label>
+
+                <input
+                type="checkbox"
+                value="표정리">
+
+                표 정리
+
+            </label>
+
+            <label>
+
+                <input
+                type="checkbox"
+                value="단계별설명">
+
+                단계별 설명
+
+            </label>
+
+            <label>
+
+                <input
+                type="checkbox"
+                value="출처">
+
+                출처 제시
+
+            </label>
+
+            <label>
+
+                <input
+                type="checkbox"
+                value="예시">
+
+                예시 포함
+
+            </label>
+
+            <label>
+
+                <input
+                type="checkbox"
+                value="쉬운설명">
+
+                쉬운 설명
+
+            </label>
+
+        </div>
+
+    </div>
+
+    <!-- STEP 3 -->
+
+    <div class="generator-card">
+
+        <h3>
+
+            STEP 03
+
+        </h3>
+
+        <p>
+
+            질문을 입력하세요
+
+        </p>
+
+        <textarea
+        id="questionInput"
+        placeholder="예) 환경 문제를 해결하는 방법은 무엇일까?">
+        </textarea>
+
+    </div>
+
+    <!-- STEP 4 -->
+
+    <div class="generator-card">
+
+        <h3>
+
+            추천 질문
+
+        </h3>
+
+        <div class="question-suggestions">
+
+            <button
+            class="suggestion-btn">
+
+                효과적인 공부 방법은?
+
+            </button>
+
+            <button
+            class="suggestion-btn">
+
+                환경 문제 해결 방안은?
+
+            </button>
+
+            <button
+            class="suggestion-btn">
+
+                AI의 장단점은?
+
+            </button>
+
+            <button
+            class="suggestion-btn">
+
+                진화론의 의의는?
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- STEP 5 -->
+
+    <div class="quality-card">
+
+        <h3>
+
+            예상 품질 점수
+
+        </h3>
+
+        <div id="liveScore">
+
+            0
+
+        </div>
+
+        <div class="score-label">
+
+            Prompt Quality Prediction
+
+        </div>
+
+    </div>
+
+    <!-- GENERATE -->
+
+    <button
+    id="generateBtn">
+
+        GENERATE PROMPT
+
+    </button>
+
+    <!-- RESULT -->
+
+    <div class="result-box">
+
+        <div class="result-header">
+
+            <h2>
+
+                Generated Prompt
+
+            </h2>
+
+            <button
+            id="copyBtn">
+
+                복사
+
+            </button>
+
+        </div>
+
+        <pre id="generatedPrompt"></pre>
+
+    </div>
+
+    <!-- REASON -->
+
+    <div class="recommend-card">
+
+        <h2>
+
+            추천 이유
+
+        </h2>
+
+        <div id="recommendReason">
+
+            아직 생성되지 않았습니다.
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================
+ANALYZER PAGE
+========================= -->
+
+<section
+id="analyzerPage"
+class="page">
+
+    <div class="page-header">
+
+        <button
+        class="back-btn"
+        onclick="showPage('homePage')">
+
+            ← HOME
+
+        </button>
+
+        <h1>
+
+            Prompt Analyzer
+
+        </h1>
+
+    </div>
+
+    <!-- INPUT -->
+
+    <div class="analyzer-card">
+
+        <h3>
+
+            프롬프트 입력
+
+        </h3>
+
+        <textarea
+        id="analyzeInput"
+        placeholder="분석할 프롬프트를 입력하세요">
+        </textarea>
+
+        <button
+        id="analyzeBtn">
+
+            ANALYZE
+
+        </button>
+
+    </div>
+
+    <!-- SCORE -->
+
+    <div class="score-section">
+
+        <div class="main-score-card">
+
+            <h2>
+
+                Prompt Score
+
+            </h2>
+
+            <div id="promptScore">
+
+                0
+
+            </div>
+
+            <div id="promptGrade">
+
+                분석 전
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DETAIL SCORE -->
+
+    <div class="analysis-grid">
+
+        <div class="analysis-card">
+
+            <h3>
+
+                정확성
+
+            </h3>
+
+            <div class="bar">
+
+                <div
+                id="accuracyBar"
+                class="bar-fill">
+                </div>
+
+            </div>
+
+            <span
+            id="accuracyScore">
+
+                0
+
+            </span>
+
+        </div>
+
+        <div class="analysis-card">
+
+            <h3>
+
+                조건 완수도
+
+            </h3>
+
+            <div class="bar">
+
+                <div
+                id="conditionBar"
+                class="bar-fill">
+                </div>
+
+            </div>
+
+            <span
+            id="conditionScore">
+
+                0
+
+            </span>
+
+        </div>
+
+        <div class="analysis-card">
+
+            <h3>
+
+                내용의 질
+
+            </h3>
+
+            <div class="bar">
+
+                <div
+                id="qualityBar"
+                class="bar-fill">
+                </div>
+
+            </div>
+
+            <span
+            id="qualityScore">
+
+                0
+
+            </span>
+
+        </div>
+
+        <div class="analysis-card">
+
+            <h3>
+
+                실용성
+
+            </h3>
+
+            <div class="bar">
+
+                <div
+                id="utilityBar"
+                class="bar-fill">
+                </div>
+
+            </div>
+
+            <span
+            id="utilityScore">
+
+                0
+
+            </span>
+
+        </div>
+
+        <div class="analysis-card">
+
+            <h3>
+
+                구조·가독성
+
+            </h3>
+
+            <div class="bar">
+
+                <div
+                id="readabilityBar"
+                class="bar-fill">
+                </div>
+
+            </div>
+
+            <span
+            id="readabilityScore">
+
+                0
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- STRENGTH -->
+
+    <div class="analysis-box">
+
+        <h2>
+
+            강점
+
+        </h2>
+
+        <div
+        id="strengthList">
+
+            분석 전
+
+        </div>
+
+    </div>
+
+    <!-- WEAKNESS -->
+
+    <div class="analysis-box">
+
+        <h2>
+
+            개선 필요
+
+        </h2>
+
+        <div
+        id="weaknessList">
+
+            분석 전
+
+        </div>
+
+    </div>
+
+    <!-- BEFORE AFTER -->
+
+    <div class="analysis-box">
+
+        <h2>
+
+            수정 전 → 수정 후
+
+        </h2>
+
+        <div
+        id="beforeAfterResult">
+
+            분석 전
+
+        </div>
+
+    </div>
+
+    <!-- EFFECT -->
+
+    <div class="analysis-box">
+
+        <h2>
+
+            예상 효과
+
+        </h2>
+
+        <div
+        id="expectedEffect">
+
+            분석 전
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+GUIDE PAGE
+========================= -->
+
+<section
+id="guidePage"
+class="page">
+
+    <div class="page-header">
+
+        <button
+        class="back-btn"
+        onclick="showPage('homePage')">
+
+            ← HOME
+
+        </button>
+
+        <h1>
+
+            Prompt Guide
+
+        </h1>
+
+    </div>
+
+    <!-- GUIDE NAV -->
+
+    <div class="guide-nav">
+
+        <button
+        class="guide-tab active-tab"
+        data-guide="total">
+
+            종합 성능
+
+        </button>
+
+        <button
+        class="guide-tab"
+        data-guide="accuracy">
+
+            정확성
+
+        </button>
+
+        <button
+        class="guide-tab"
+        data-guide="condition">
+
+            조건 완수도
+
+        </button>
+
+        <button
+        class="guide-tab"
+        data-guide="quality">
+
+            내용의 질
+
+        </button>
+
+        <button
+        class="guide-tab"
+        data-guide="utility">
+
+            실용성
+
+        </button>
+
+        <button
+        class="guide-tab"
+        data-guide="readability">
+
+            구조·가독성
+
+        </button>
+
+    </div>
+
+    <!-- GUIDE CONTENT -->
+
+    <div class="guide-display">
+
+        <div class="guide-image">
+
+            <img
+            id="guideGraph"
+            src="graphs/total.png">
+
+        </div>
+
+        <div class="guide-info">
+
+            <h2
+            id="guideTitle">
+
+                종합 성능
+
+            </h2>
+
+            <div
+            id="guideWinner">
+
+                🏆 1위 : 표 정리
+
+            </div>
+
+            <div
+            id="guideScore">
+
+                평균 점수 : 4.64
+
+            </div>
+
+            <div
+            id="guideReason">
+
+                추천 이유 :
+                정보 구조화 능력이 뛰어나고
+                가독성이 크게 향상됨
+
+            </div>
+
+            <div
+            id="guideEffect">
+
+                예상 효과 :
+                조건 완수도 향상
+                가독성 향상
+
+            </div>
+
+            <div
+            id="guidePrompt">
+
+                추천 프롬프트 :
+                "표로 정리해줘"
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+FOOTER
+========================= -->
+
+<footer>
+
+    <p>
+
+        PromptPilot v2
+
+    </p>
+
+    <p>
+
+        AI Prompt Optimization Platform
+
+    </p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
